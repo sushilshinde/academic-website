@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="read">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Interactive Study Books — Digital Textbook Library</title>
+  <meta name="description" content="Calm, reader-friendly interactive HTML chapters for Class 6–10 students across Science and History." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #fbf7ef;
+      --bg-header: rgba(251, 247, 239, 0.94);
+      --bg-card: #fffdf8;
+      --bg-subtle: #f3ecde;
+      --bg-pill: #f5eee0;
+      --text-main: #231f1a;
+      --text-muted: #5c5449;
+      --border: #e5dcc9;
+      --border-strong: #d5c7ad;
+      --accent: #8b3a2b;
+      --accent-soft: rgba(139, 58, 43, 0.09);
+      --teal: #1d6f63;
+      --shadow: 0 10px 28px -18px rgba(35, 31, 26, 0.25);
+    }
+
+    html[data-theme="regular"] {
+      --bg-page: #fafaf9;
+      --bg-header: rgba(255, 255, 255, 0.95);
+      --bg-card: #ffffff;
+      --bg-subtle: #f3f2ef;
+      --bg-pill: #f4f3f0;
+      --text-main: #1d1c1a;
+      --text-muted: #52504b;
+      --border: #e5e2dc;
+      --border-strong: #d2cec5;
+      --shadow: 0 10px 28px -18px rgba(15, 23, 42, 0.16);
+    }
+
+    html[data-theme="dark"] {
+      --bg-page: #13151a;
+      --bg-header: rgba(19, 21, 26, 0.94);
+      --bg-card: #1a1e26;
+      --bg-subtle: #20252f;
+      --bg-pill: #232833;
+      --text-main: #eceae4;
+      --text-muted: #a9a59b;
+      --border: #2c313c;
+      --border-strong: #3b4250;
+      --accent: #e08d79;
+      --accent-soft: rgba(224, 141, 121, 0.14);
+      --teal: #5eead4;
+      --shadow: 0 12px 32px -18px rgba(0, 0, 0, 0.65);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-family: 'Lora', Georgia, serif;
+      line-height: 1.65;
+      overflow-x: clip;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    h1, h2, h3, button, input, select, .ui-sans {
+      font-family: 'Nunito', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+      padding: 0.65rem 1rem;
+      background: var(--accent);
+      color: #ffffff;
+      border-radius: 0 0 0.5rem 0;
+      font-family: 'Nunito', system-ui, sans-serif;
+      font-weight: 800;
+    }
+    .skip-link:focus {
+      left: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding-left: max(1.25rem, env(safe-area-inset-left));
+      padding-right: max(1.25rem, env(safe-area-inset-right));
+    }
+    @media (min-width: 640px) {
+      .container {
+        padding-left: max(2rem, env(safe-area-inset-left));
+        padding-right: max(2rem, env(safe-area-inset-right));
+      }
+    }
+
+    /* Sticky Top Header */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-header);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .top-bar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.8rem 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .brand-mark {
+      width: 2.35rem;
+      height: 2.35rem;
+      border-radius: 0.7rem;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #8b3a2b 0%, #b46927 55%, #1d6f63 100%);
+      color: #fffdf8;
+      font-family: 'Nunito', system-ui, sans-serif;
+      font-weight: 900;
+      font-size: 0.95rem;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-family: 'Nunito', system-ui, sans-serif;
+      font-weight: 900;
+      font-size: 1rem;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-family: 'Nunito', system-ui, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .theme-group {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.2rem;
+      gap: 0.15rem;
+    }
+
+    .theme-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 0.36rem 0.7rem;
+      border-radius: 999px;
+      cursor: pointer;
+      min-height: 32px;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+    .theme-btn:hover {
+      color: var(--text-main);
+    }
+    .theme-btn[aria-pressed="true"] {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    html[data-theme="dark"] .theme-btn[aria-pressed="true"] {
+      color: #13151a;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Hero Masthead */
+    .hero {
+      padding: 2.5rem 0 1.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+    @media (min-width: 640px) {
+      .hero {
+        padding: 3.25rem 0 2.25rem;
+      }
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: 'Nunito', system-ui, sans-serif;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero h1 {
+      margin: 0 0 0.7rem;
+      font-size: clamp(1.85rem, 4vw, 2.75rem);
+      line-height: 1.15;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 44rem;
+      font-size: 1.06rem;
+      line-height: 1.75;
+      color: var(--text-muted);
+    }
+
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+      margin-top: 1.4rem;
+      font-family: 'Nunito', system-ui, sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .stats-row strong {
+      color: var(--text-main);
+      font-weight: 900;
+    }
+
+    /* Continue Reading Banner */
+    .resume-bar {
+      display: none;
+      margin-top: 1.5rem;
+      padding: 0.85rem 1.1rem;
+      border-radius: 0.9rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--teal);
+      box-shadow: var(--shadow);
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .resume-bar.visible {
+      display: flex;
+    }
+    .resume-meta {
+      font-family: 'Nunito', system-ui, sans-serif;
+      font-size: 0.85rem;
+    }
+    .resume-label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--teal);
+    }
+    .resume-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: 'Nunito', system-ui, sans-serif;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--teal);
+      padding: 0.38rem 0.8rem;
+      border-radius: 0.55rem;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      white-space: nowrap;
+    }
+    .resume-link:hover {
+      border-color: var(--teal);
+    }
+
+    /* Controls Bar */
+    .controls {
+      padding: 1.5rem 0 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .controls-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 260px;
+      min-width: 0;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.85rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      width: 1rem;
+      height: 1rem;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.65rem 0.9rem 0.65rem 2.35rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: 600;
+      min-height: 44px;
+    }
+    .search-input::placeholder {
+      color: var(--text-muted);
+      opacity: 0.85;
+    }
+
+    .select-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .filter-select {
+      padding: 0.58rem 0.85rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.86rem;
+      font-weight: 700;
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-pill);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      cursor: pointer;
+      min-height: 36px;
+      transition: all 0.16s ease;
+    }
+    .pill-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-main);
+    }
+    .pill-btn[aria-pressed="true"] {
+      background: var(--text-main);
+      border-color: var(--text-main);
+      color: var(--bg-page);
+    }
+
+    .result-count {
+      font-family: 'Nunito', system-ui, sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    /* Tab-friendly Year & Subject Navigation */
+    .tabs-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .tab-strip {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 0.2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .tab-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-strip-sub {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .tab-btn {
+      position: relative;
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      min-height: 44px;
+      padding: 0.5rem 0.95rem;
+      border: 0;
+      border-bottom: 2.5px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: color 0.16s ease, border-color 0.16s ease;
+    }
+    .tab-btn:hover {
+      color: var(--text-main);
+    }
+    .tab-btn[aria-selected="true"] {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    .tab-pill {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      min-height: 40px;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-pill);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: all 0.16s ease;
+    }
+    .tab-pill:hover {
+      color: var(--text-main);
+      border-color: var(--border-strong);
+    }
+    .tab-pill[aria-selected="true"] {
+      background: var(--text-main);
+      border-color: var(--text-main);
+      color: var(--bg-page);
+    }
+
+    .tab-count {
+      font-size: 0.72rem;
+      font-weight: 800;
+      opacity: 0.72;
+    }
+
+    .tab-label {
+      flex: 0 0 auto;
+      font-family: 'Nunito', system-ui, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-right: 0.25rem;
+    }
+
+    .library-groups {
+      display: flex;
+      flex-direction: column;
+      gap: 2.25rem;
+      padding-bottom: 3rem;
+    }
+
+    .year-group {
+      scroll-margin-top: 5.5rem;
+    }
+
+    .year-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      padding-bottom: 0.65rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 2px solid var(--border-strong);
+    }
+
+    .year-title {
+      margin: 0;
+      font-size: 1.55rem;
+      font-weight: 900;
+      letter-spacing: -0.015em;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .year-meta {
+      font-family: 'Nunito', system-ui, sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .subject-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.6rem;
+    }
+
+    .subject-header {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin: 0 0 0.8rem;
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: var(--text-main);
+    }
+
+    .subject-dot {
+      width: 0.65rem;
+      height: 0.65rem;
+      border-radius: 999px;
+      background: var(--subj-accent, var(--accent));
+      flex-shrink: 0;
+    }
+
+    .subject-count {
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 0.14rem 0.52rem;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    /* Chapter Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.15rem;
+    }
+    @media (min-width: 720px) {
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.3rem;
+      }
+    }
+
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--card-accent, var(--accent));
+      border-radius: 1rem;
+      padding: 1.35rem 1.35rem 1.25rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      border-top-color: var(--card-accent, var(--accent));
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-family: 'Nunito', system-ui, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .badge-accent {
+      background: var(--card-accent-soft, var(--accent-soft));
+      color: var(--card-accent, var(--accent));
+      border-color: transparent;
+    }
+
+    .bookmark-btn {
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 0.6rem;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .bookmark-btn:hover {
+      color: var(--card-accent, var(--accent));
+      border-color: var(--border-strong);
+    }
+    .bookmark-btn[aria-pressed="true"] {
+      background: var(--card-accent-soft, var(--accent-soft));
+      color: var(--card-accent, var(--accent));
+      border-color: var(--card-accent, var(--accent));
+    }
+
+    .card-kicker {
+      font-family: 'Nunito', system-ui, sans-serif;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 0.15rem;
+      letter-spacing: 0.01em;
+    }
+
+    .card-title {
+      margin: 0 0 0.55rem;
+      font-size: 1.32rem;
+      line-height: 1.25;
+      font-weight: 900;
+      color: var(--text-main);
+    }
+
+    .card-summary {
+      margin: 0 0 1rem;
+      font-size: 0.96rem;
+      line-height: 1.7;
+      color: var(--text-muted);
+      flex: 1 1 auto;
+    }
+
+    .feature-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .feature-chip {
+      font-family: 'Nunito', system-ui, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.22rem 0.58rem;
+      border-radius: 0.45rem;
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .read-time {
+      font-family: 'Nunito', system-ui, sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .read-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      padding: 0.55rem 0.95rem;
+      border-radius: 0.65rem;
+      background: var(--card-accent, var(--accent));
+      color: #ffffff;
+      font-family: 'Nunito', system-ui, sans-serif;
+      font-size: 0.84rem;
+      font-weight: 800;
+      min-height: 40px;
+      transition: opacity 0.16s ease;
+    }
+    html[data-theme="dark"] .read-cta {
+      color: #13151a;
+    }
+    .read-cta:hover {
+      opacity: 0.9;
+    }
+
+    /* Empty State */
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 2.75rem 1.25rem;
+      margin-bottom: 3rem;
+      border-radius: 1rem;
+      background: var(--bg-card);
+      border: 1px dashed var(--border-strong);
+    }
+    .empty-state.visible {
+      display: block;
+    }
+    .empty-state h2 {
+      margin: 0 0 0.4rem;
+      font-size: 1.15rem;
+      font-weight: 900;
+    }
+    .empty-state p {
+      margin: 0 0 1rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+    .reset-btn {
+      padding: 0.55rem 1rem;
+      border-radius: 0.65rem;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      min-height: 40px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.75rem 0 2.5rem;
+      color: var(--text-muted);
+      font-family: 'Nunito', system-ui, sans-serif;
+      font-size: 0.82rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem 1rem;
+    }
+
+    /* Print */
+    @media print {
+      .top-bar, .controls, .tabs-panel, .resume-bar, .bookmark-btn, .read-cta, .skip-link {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .card {
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to chapters</a>
+
+  <header class="top-bar">
+    <div class="container top-bar-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">SB</span>
+        <span>
+          <span class="brand-title" id="navTitle">Interactive Study Books</span><br />
+          <span class="brand-sub">Class 6–10 · Digital Textbook Library</span>
+        </span>
+      </a>
+
+      <div class="theme-group" role="group" aria-label="Color theme">
+        <button type="button" class="theme-btn" data-set-theme="regular" aria-pressed="false">Regular</button>
+        <button type="button" class="theme-btn" data-set-theme="read" aria-pressed="true">Book</button>
+        <button type="button" class="theme-btn" data-set-theme="dark" aria-pressed="false">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="hero" aria-labelledby="heroHeading">
+      <span class="kicker">Reader-Friendly · Offline-Ready HTML</span>
+      <h1 id="heroHeading">Interactive Study Books</h1>
+      <p id="heroSubtitle">Calm, reader-friendly digital textbook chapters for Class 6–10 students — built for distraction-free reading, visual exploration, and exam prep.</p>
+      <div class="stats-row" id="statsRow"></div>
+
+      <div class="resume-bar" id="resumeBar" aria-live="polite">
+        <div class="resume-meta">
+          <span class="resume-label">Continue Reading</span>
+          <strong id="resumeTitle"></strong>
+        </div>
+        <a id="resumeLink" class="resume-link" href="./index.html">Open chapter →</a>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="Search and filter chapters">
+      <div class="controls-top">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input id="searchInput" class="search-input" type="search" placeholder="Search by chapter, subject, or topic..." aria-label="Search chapters" />
+        </div>
+
+        <div class="select-group">
+          <select id="boardFilter" class="filter-select" aria-label="Filter by board">
+            <option value="all">All Boards</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="pill-row">
+        <span class="result-count" id="resultCount"></span>
+      </div>
+    </section>
+
+    <div class="tabs-panel" aria-label="Browse by year and subject">
+      <div class="tab-strip" id="yearTabs" role="tablist" aria-label="Year or Class tabs"></div>
+      <div class="tab-strip tab-strip-sub" id="subjectPills" role="tablist" aria-label="Subject tabs"></div>
+    </div>
+
+    <div id="chapterGrid" class="library-groups" role="tabpanel" aria-label="Chapters grouped by year, subject, and chapter"></div>
+
+    <div id="emptyState" class="empty-state" role="status">
+      <h2>No chapters match those filters</h2>
+      <p>Try clearing your search or choosing a different class, board, or subject.</p>
+      <button type="button" id="resetFiltersBtn" class="reset-btn">Clear filters</button>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>Warm book-paper reading mode · Works on phones, tablets &amp; desktops</span>
+      <span>Hosted as static HTML on GitHub Pages</span>
+    </div>
+  </footer>
+
+  <!-- Inline fallback so the homepage also works when opened via file:// -->
+  <script id="manifestFallback" type="application/json">
+  {
+    "site_title": "Interactive Study Books",
+    "subtitle": "Calm, reader-friendly digital textbook chapters for Class 6–10 students — built for distraction-free reading, visual exploration, and exam prep.",
+    "chapters": [
+      {
+        "id": "class-7-history-ch-06",
+        "title": "India After the Mughals",
+        "display_prefix": "History Book",
+        "board": "CBSE / School",
+        "class": 7,
+        "subject": "History",
+        "chapter_number": 6,
+        "path": "chapters/class-7/history/ch-06-india-after-the-mughals/index.html",
+        "read_time_min": 17,
+        "summary": "Explore the decline of the Mughal Empire, rising regional kingdoms, the Maratha Confederacy, and the path to modern India with parallel timelines and real textbook maps.",
+        "features": ["Parallel & Vertical Timelines", "Maps & Portraits", "Model Answers", "Read-Aloud (EN/HI/MR)"],
+        "tags": ["history", "mughals", "marathas", "sikhs", "awadh", "bengal", "hyderabad", "timelines", "class 7"],
+        "accent": "#8b3a2b",
+        "accent_dark": "#e08d79",
+        "accent_soft": "rgba(139, 58, 43, 0.10)"
+      },
+      {
+        "id": "class-9-science-ch-10",
+        "title": "Sound Waves",
+        "display_prefix": "NCERT Explore",
+        "board": "NCERT / CBSE",
+        "class": 9,
+        "subject": "Science",
+        "chapter_number": 10,
+        "path": "chapters/class-9/science/ch-10-sound-waves/index.html",
+        "read_time_min": 26,
+        "summary": "Understand vibrations, longitudinal waves, echo, pitch, loudness, and the human ear through live canvas simulations, interactive graphs, and 20 worked book-style numericals.",
+        "features": ["Live Canvas Labs", "Textbook Graphs", "20 Worked Numericals", "Read-Aloud (EN/HI/MR)"],
+        "tags": ["science", "physics", "sound", "waves", "echo", "frequency", "ncert", "numericals", "class 9"],
+        "accent": "#5b2d90",
+        "accent_dark": "#a78bfa",
+        "accent_soft": "rgba(91, 45, 144, 0.10)"
+      }
+    ]
+  }
+  </script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var THEME_KEY = 'study_portal_theme';
+      var BOOKMARKS_KEY = 'study_portal_bookmarks';
+      var LAST_READ_KEY = 'study_portal_last_read';
+
+      var state = {
+        chapters: [],
+        search: '',
+        classVal: 'all',
+        boardVal: 'all',
+        subjectVal: 'all',
+        onlyBookmarked: false,
+        bookmarks: loadJSON(BOOKMARKS_KEY, []),
+        lastReadId: loadString(LAST_READ_KEY, '')
+      };
+
+      function loadString(key, fallback) {
+        try {
+          var v = localStorage.getItem(key);
+          return v !== null ? v : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function saveString(key, value) {
+        try {
+          localStorage.setItem(key, value);
+        } catch (e) {
+          /* storage unavailable */
+        }
+      }
+
+      function loadJSON(key, fallback) {
+        try {
+          var raw = localStorage.getItem(key);
+          if (!raw) return fallback;
+          var parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function saveJSON(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch (e) {
+          /* storage unavailable */
+        }
+      }
+
+      function applyTheme(theme) {
+        var valid = (theme === 'regular' || theme === 'read' || theme === 'dark') ? theme : 'read';
+        document.documentElement.setAttribute('data-theme', valid);
+        document.querySelectorAll('[data-set-theme]').forEach(function (btn) {
+          btn.setAttribute('aria-pressed', btn.getAttribute('data-set-theme') === valid ? 'true' : 'false');
+        });
+        saveString(THEME_KEY, valid);
+        renderCards();
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function bookmarkIconSvg(filled) {
+        return '<svg width="16" height="16" viewBox="0 0 24 24" fill="' + (filled ? 'currentColor' : 'none') +
+          '" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          '<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>';
+      }
+
+      function renderStats() {
+        var totalMin = state.chapters.reduce(function (sum, ch) {
+          return sum + (Number(ch.read_time_min) || 0);
+        }, 0);
+        var classes = uniqueSorted(state.chapters.map(function (c) { return c.class; }));
+        var subjects = uniqueSorted(state.chapters.map(function (c) { return c.subject; }));
+        var el = document.getElementById('statsRow');
+        el.innerHTML =
+          '<span><strong>' + classes.length + '</strong> Years</span>' +
+          '<span><strong>' + subjects.length + '</strong> Subjects</span>' +
+          '<span><strong>' + state.chapters.length + '</strong> Chapters</span>' +
+          '<span><strong>' + totalMin + ' min</strong> Total Reading</span>';
+      }
+
+      function renderResumeBar() {
+        var bar = document.getElementById('resumeBar');
+        var ch = state.chapters.find(function (c) { return c.id === state.lastReadId; });
+        if (!ch) {
+          bar.classList.remove('visible');
+          return;
+        }
+        document.getElementById('resumeTitle').textContent =
+          'Class ' + ch.class + ' ' + ch.subject + ' · Ch. ' + ch.chapter_number + ': ' + ch.title;
+        document.getElementById('resumeLink').setAttribute('href', './' + ch.path);
+        bar.classList.add('visible');
+      }
+
+      function uniqueSorted(values) {
+        return Array.from(new Set(values.filter(Boolean))).sort(function (a, b) {
+          if (typeof a === 'number' && typeof b === 'number') return a - b;
+          return String(a).localeCompare(String(b));
+        });
+      }
+
+      function syncUrlState() {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          if (state.classVal !== 'all') params.set('year', state.classVal);
+          else params.delete('year');
+          if (state.subjectVal !== 'all' && !state.onlyBookmarked) params.set('subject', state.subjectVal);
+          else params.delete('subject');
+          if (state.boardVal !== 'all') params.set('board', state.boardVal);
+          else params.delete('board');
+          if (state.onlyBookmarked) params.set('saved', '1');
+          else params.delete('saved');
+          var qs = params.toString();
+          var next = window.location.pathname + (qs ? '?' + qs : '') + window.location.hash;
+          window.history.replaceState(null, '', next);
+        } catch (e) {
+          /* ignore on restricted origins */
+        }
+      }
+
+      function restoreUrlState() {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var yr = params.get('year');
+          var subj = params.get('subject');
+          var board = params.get('board');
+          var saved = params.get('saved');
+          if (yr) state.classVal = yr;
+          if (subj) state.subjectVal = subj;
+          if (board) state.boardVal = board;
+          if (saved === '1') state.onlyBookmarked = true;
+        } catch (e) {
+          /* ignore */
+        }
+      }
+
+      function wireTabKeyboard(container, selector) {
+        container.addEventListener('keydown', function (e) {
+          var keys = ['ArrowRight', 'ArrowLeft', 'Home', 'End'];
+          if (keys.indexOf(e.key) === -1) return;
+          var tabs = Array.from(container.querySelectorAll(selector));
+          var idx = tabs.indexOf(document.activeElement);
+          if (idx === -1 || !tabs.length) return;
+          e.preventDefault();
+          var nextIdx = idx;
+          if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+          else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+          else if (e.key === 'Home') nextIdx = 0;
+          else if (e.key === 'End') nextIdx = tabs.length - 1;
+          tabs[nextIdx].focus();
+          tabs[nextIdx].click();
+        });
+      }
+
+      function renderYearTabs() {
+        var host = document.getElementById('yearTabs');
+        var years = uniqueSorted(state.chapters.map(function (c) { return c.class; }));
+        var html = '<span class="tab-label">Year</span>';
+        html += '<button type="button" role="tab" class="tab-btn" data-year="all" aria-selected="' +
+          (state.classVal === 'all' ? 'true' : 'false') + '" tabindex="' + (state.classVal === 'all' ? '0' : '-1') +
+          '">All <span class="tab-count">(' + state.chapters.length + ')</span></button>';
+
+        years.forEach(function (yr) {
+          var count = state.chapters.filter(function (c) { return Number(c.class) === Number(yr); }).length;
+          var active = String(yr) === state.classVal;
+          html += '<button type="button" role="tab" class="tab-btn" data-year="' + escapeHtml(yr) +
+            '" aria-selected="' + (active ? 'true' : 'false') + '" tabindex="' + (active ? '0' : '-1') +
+            '">Class ' + escapeHtml(yr) + ' <span class="tab-count">(' + count + ')</span></button>';
+        });
+
+        host.innerHTML = html;
+
+        host.querySelectorAll('[data-year]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.classVal = btn.getAttribute('data-year');
+            // Reset subject tab if selected subject doesn't exist in this year
+            if (state.subjectVal !== 'all' && state.classVal !== 'all') {
+              var hasSubj = state.chapters.some(function (c) {
+                return String(c.class) === state.classVal && c.subject === state.subjectVal;
+              });
+              if (!hasSubj) state.subjectVal = 'all';
+            }
+            renderYearTabs();
+            renderSubjectPills();
+            syncUrlState();
+            renderCards();
+          });
+        });
+      }
+
+      function populateFilters() {
+        var boardSel = document.getElementById('boardFilter');
+        boardSel.innerHTML = '<option value="all">All Boards</option>';
+        uniqueSorted(state.chapters.map(function (c) { return c.board; })).forEach(function (board) {
+          var opt = document.createElement('option');
+          opt.value = board;
+          opt.textContent = board;
+          boardSel.appendChild(opt);
+        });
+        boardSel.value = state.boardVal;
+
+        renderYearTabs();
+        renderSubjectPills();
+      }
+
+      function renderSubjectPills() {
+        var host = document.getElementById('subjectPills');
+        var scope = state.classVal === 'all'
+          ? state.chapters
+          : state.chapters.filter(function (c) { return String(c.class) === state.classVal; });
+        var subjects = uniqueSorted(scope.map(function (c) { return c.subject; }));
+        var html = '<span class="tab-label">Subject</span>';
+        html += '<button type="button" role="tab" class="tab-pill" data-subject="all" aria-selected="' +
+          (!state.onlyBookmarked && state.subjectVal === 'all' ? 'true' : 'false') +
+          '" tabindex="' + (!state.onlyBookmarked && state.subjectVal === 'all' ? '0' : '-1') +
+          '">All Subjects</button>';
+
+        subjects.forEach(function (subj) {
+          var active = !state.onlyBookmarked && state.subjectVal === subj;
+          html += '<button type="button" role="tab" class="tab-pill" data-subject="' + escapeHtml(subj) +
+            '" aria-selected="' + (active ? 'true' : 'false') + '" tabindex="' + (active ? '0' : '-1') +
+            '">' + escapeHtml(subj) + '</button>';
+        });
+
+        html += '<button type="button" role="tab" class="tab-pill" data-bookmarked="true" aria-selected="' +
+          (state.onlyBookmarked ? 'true' : 'false') + '" tabindex="' + (state.onlyBookmarked ? '0' : '-1') +
+          '">Saved (' + state.bookmarks.length + ')</button>';
+
+        host.innerHTML = html;
+
+        host.querySelectorAll('[data-subject]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.onlyBookmarked = false;
+            state.subjectVal = btn.getAttribute('data-subject');
+            renderSubjectPills();
+            syncUrlState();
+            renderCards();
+          });
+        });
+
+        var bmFilter = host.querySelector('[data-bookmarked]');
+        if (bmFilter) {
+          bmFilter.addEventListener('click', function () {
+            state.onlyBookmarked = !state.onlyBookmarked;
+            renderSubjectPills();
+            syncUrlState();
+            renderCards();
+          });
+        }
+      }
+
+      function getFilteredChapters() {
+        var q = state.search.trim().toLowerCase();
+        return state.chapters.filter(function (ch) {
+          if (state.classVal !== 'all' && String(ch.class) !== state.classVal) return false;
+          if (state.boardVal !== 'all' && ch.board !== state.boardVal) return false;
+          if (state.onlyBookmarked && state.bookmarks.indexOf(ch.id) === -1) return false;
+          if (!state.onlyBookmarked && state.subjectVal !== 'all' && ch.subject !== state.subjectVal) return false;
+          if (!q) return true;
+          var haystack = [
+            ch.title,
+            ch.display_prefix,
+            ch.subject,
+            ch.board,
+            'class ' + ch.class,
+            'ch ' + ch.chapter_number,
+            'chapter ' + ch.chapter_number,
+            ch.summary,
+            (ch.tags || []).join(' '),
+            (ch.features || []).join(' ')
+          ].join(' ').toLowerCase();
+          return haystack.indexOf(q) !== -1;
+        });
+      }
+
+      function toggleBookmark(id) {
+        var idx = state.bookmarks.indexOf(id);
+        if (idx === -1) {
+          state.bookmarks.push(id);
+        } else {
+          state.bookmarks.splice(idx, 1);
+        }
+        saveJSON(BOOKMARKS_KEY, state.bookmarks);
+        renderSubjectPills();
+        renderCards();
+      }
+
+      function renderCards() {
+        var container = document.getElementById('chapterGrid');
+        var empty = document.getElementById('emptyState');
+        var countEl = document.getElementById('resultCount');
+        var theme = document.documentElement.getAttribute('data-theme') || 'read';
+        var filtered = getFilteredChapters();
+
+        countEl.textContent = filtered.length + ' of ' + state.chapters.length + ' chapters shown';
+
+        if (!filtered.length) {
+          container.innerHTML = '';
+          empty.classList.add('visible');
+          return;
+        }
+
+        empty.classList.remove('visible');
+
+        // Group filtered chapters by Year (Class) -> Subject -> Chapter number
+        var yearMap = new Map();
+        filtered.forEach(function (ch) {
+          var yr = Number(ch.class) || 0;
+          if (!yearMap.has(yr)) yearMap.set(yr, new Map());
+          var subjMap = yearMap.get(yr);
+          var subj = ch.subject || 'General';
+          if (!subjMap.has(subj)) subjMap.set(subj, []);
+          subjMap.get(subj).push(ch);
+        });
+
+        var sortedYears = Array.from(yearMap.keys()).sort(function (a, b) { return a - b; });
+
+        container.innerHTML = sortedYears.map(function (yr) {
+          var subjMap = yearMap.get(yr);
+          var sortedSubjects = Array.from(subjMap.keys()).sort(function (a, b) { return a.localeCompare(b); });
+          var yearChapterCount = sortedSubjects.reduce(function (n, s) { return n + subjMap.get(s).length; }, 0);
+
+          var subjectsHtml = sortedSubjects.map(function (subj) {
+            var chList = subjMap.get(subj).slice().sort(function (a, b) {
+              return (Number(a.chapter_number) || 0) - (Number(b.chapter_number) || 0);
+            });
+            var firstCh = chList[0];
+            var subjAccent = (theme === 'dark' && firstCh.accent_dark) ? firstCh.accent_dark : (firstCh.accent || '#8b3a2b');
+
+            var cardsHtml = chList.map(function (ch) {
+              var isSaved = state.bookmarks.indexOf(ch.id) !== -1;
+              var accent = (theme === 'dark' && ch.accent_dark) ? ch.accent_dark : (ch.accent || '#8b3a2b');
+              var accentSoft = theme === 'dark' ? 'rgba(255, 255, 255, 0.08)' : (ch.accent_soft || 'rgba(139, 58, 43, 0.10)');
+              var chips = (ch.features || []).map(function (f) {
+                return '<span class="feature-chip">' + escapeHtml(f) + '</span>';
+              }).join('');
+
+              return (
+                '<article class="card" style="--card-accent:' + escapeHtml(accent) + ';--card-accent-soft:' + escapeHtml(accentSoft) + ';">' +
+                  '<div class="card-top">' +
+                    '<div class="badges">' +
+                      '<span class="badge badge-accent">Ch. ' + escapeHtml(ch.chapter_number) + '</span>' +
+                      '<span class="badge">' + escapeHtml(ch.board) + '</span>' +
+                    '</div>' +
+                    '<button type="button" class="bookmark-btn" data-toggle-bm="' + escapeHtml(ch.id) + '" aria-pressed="' + (isSaved ? 'true' : 'false') + '" aria-label="' + (isSaved ? 'Remove saved chapter' : 'Save chapter') + '" title="' + (isSaved ? 'Saved' : 'Save for later') + '">' +
+                      bookmarkIconSvg(isSaved) +
+                    '</button>' +
+                  '</div>' +
+                  '<div class="card-kicker">' + escapeHtml(ch.display_prefix || ch.subject) + '</div>' +
+                  '<h4 class="card-title">' + escapeHtml(ch.title) + '</h4>' +
+                  '<p class="card-summary">' + escapeHtml(ch.summary) + '</p>' +
+                  '<div class="feature-list">' + chips + '</div>' +
+                  '<div class="card-footer">' +
+                    '<span class="read-time">~' + escapeHtml(ch.read_time_min) + ' min read</span>' +
+                    '<a class="read-cta" href="./' + escapeHtml(ch.path) + '" data-open-id="' + escapeHtml(ch.id) + '">Read Chapter →</a>' +
+                  '</div>' +
+                '</article>'
+              );
+            }).join('');
+
+            return (
+              '<div class="subject-group">' +
+                '<h3 class="subject-header" style="--subj-accent:' + escapeHtml(subjAccent) + ';">' +
+                  '<span class="subject-dot" aria-hidden="true"></span>' +
+                  '<span>' + escapeHtml(subj) + '</span>' +
+                  '<span class="subject-count">' + chList.length + (chList.length === 1 ? ' chapter' : ' chapters') + '</span>' +
+                '</h3>' +
+                '<div class="grid">' + cardsHtml + '</div>' +
+              '</div>'
+            );
+          }).join('');
+
+          return (
+            '<section class="year-group" id="year-' + yr + '" aria-labelledby="year-title-' + yr + '">' +
+              '<div class="year-header">' +
+                '<h2 class="year-title" id="year-title-' + yr + '">Year / Class ' + escapeHtml(yr) + '</h2>' +
+                '<span class="year-meta">' + sortedSubjects.length + (sortedSubjects.length === 1 ? ' subject' : ' subjects') + ' · ' + yearChapterCount + (yearChapterCount === 1 ? ' chapter' : ' chapters') + '</span>' +
+              '</div>' +
+              '<div class="subject-list">' + subjectsHtml + '</div>' +
+            '</section>'
+          );
+        }).join('');
+
+        container.querySelectorAll('[data-toggle-bm]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            toggleBookmark(btn.getAttribute('data-toggle-bm'));
+          });
+        });
+
+        container.querySelectorAll('[data-open-id]').forEach(function (link) {
+          link.addEventListener('click', function () {
+            var id = link.getAttribute('data-open-id');
+            state.lastReadId = id;
+            saveString(LAST_READ_KEY, id);
+          });
+        });
+      }
+
+      function initFromManifest(data) {
+        if (data.site_title) {
+          document.getElementById('navTitle').textContent = data.site_title;
+          document.getElementById('heroHeading').textContent = data.site_title;
+          document.title = data.site_title + ' — Digital Textbook Library';
+        }
+        if (data.subtitle) {
+          document.getElementById('heroSubtitle').textContent = data.subtitle;
+        }
+        state.chapters = Array.isArray(data.chapters) ? data.chapters : [];
+        populateFilters();
+        renderStats();
+        renderResumeBar();
+        renderCards();
+      }
+
+      function loadManifest() {
+        var fallbackEl = document.getElementById('manifestFallback');
+        var fallbackData = null;
+        if (fallbackEl) {
+          try { fallbackData = JSON.parse(fallbackEl.textContent); } catch (e) { fallbackData = null; }
+        }
+
+        if (typeof fetch !== 'function') {
+          if (fallbackData) initFromManifest(fallbackData);
+          return;
+        }
+
+        fetch('./manifest.json', { cache: 'no-cache' })
+          .then(function (res) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then(initFromManifest)
+          .catch(function () {
+            if (fallbackData) initFromManifest(fallbackData);
+          });
+      }
+
+      // Wire static controls
+      document.querySelectorAll('[data-set-theme]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyTheme(btn.getAttribute('data-set-theme'));
+        });
+      });
+
+      document.getElementById('searchInput').addEventListener('input', function (e) {
+        state.search = e.target.value;
+        renderCards();
+      });
+
+      document.getElementById('boardFilter').addEventListener('change', function (e) {
+        state.boardVal = e.target.value;
+        syncUrlState();
+        renderCards();
+      });
+
+      document.getElementById('resetFiltersBtn').addEventListener('click', function () {
+        state.search = '';
+        state.classVal = 'all';
+        state.boardVal = 'all';
+        state.subjectVal = 'all';
+        state.onlyBookmarked = false;
+        document.getElementById('searchInput').value = '';
+        document.getElementById('boardFilter').value = 'all';
+        renderYearTabs();
+        renderSubjectPills();
+        syncUrlState();
+        renderCards();
+      });
+
+      wireTabKeyboard(document.getElementById('yearTabs'), '[role="tab"]');
+      wireTabKeyboard(document.getElementById('subjectPills'), '[role="tab"]');
+      restoreUrlState();
+      applyTheme(loadString(THEME_KEY, 'read'));
+      loadManifest();
+    })();
+  </script>
+</body>
+</html>

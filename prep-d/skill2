@@ -1,0 +1,93 @@
+student-history-book-html
+
+Build calm, full-width, book-style interactive HTML history learning portals matching the source textbook's exact visual look and feel, embedding cropped textbook portraits, maps, and concept maps at their right places, and opening with a color-coded parallel timeline and vertical illustrated event timeline. Use whenever the user asks for an interactive HTML history page, book-style history chapter notes, Medium-style kid-friendly history portal, parallel or vertical timeline and map-work study page, or student-friendly interactive history textbook notes in HTML.
+
+Instructions
+
+Student History Book HTML
+
+Create a single-file, self-contained, full-width interactive HTML history portal that matches the source textbook chapter's exact visual look and feel, opens right at the beginning with both a color-coded multi-track parallel timeline and a vertical illustrated event timeline (with cropped book thumbnails and icons), embeds real textbook illustrations and maps at their exact right places, and teaches the full chapter in simple, grade-appropriate, easy-to-remember Indian student English.
+
+When to Use
+
+The user asks to build an interactive HTML page, web portal, or digital book for a school History chapter (such as Class 6 to 10 NCERT, CBSE, or Indian school History).
+The user attaches chapter photos, scans, or a PDF and wants a textbook-matched interactive HTML book with real illustrations, parallel and vertical timelines, map-work points, memory tricks, and complete model answers.
+The user asks for student-friendly, distraction-free history study notes in HTML.
+
+Core Design Philosophy
+
+History clicks for school students when it looks like their familiar textbook brought to life, shows clearly what happened side by side across contemporaneous kingdoms or regions, and reads like a warm story rather than a wall of isolated dates. Preserve the chapter's visual identity (colors, borders, motifs, callout frames, and real images) inside a calm, full-width warm-paper reading layout with zero distracting quiz clutter.
+
+Steps
+
+1. Audit Full Chapter Coverage and Visual Identity First
+
+Read every page of the source history chapter before writing any HTML. Inventory both the content and the visual style:
+
+Content Inventory: Every chronological period, sub-heading, date, treaty, act, movement, historical personality, primary source box (letters, speeches, diary excerpts, Source Study boxes), Word Galaxy / glossary definitions, Did You Know boxes, Global Connection boxes, Concept Maps, map locations, and every in-text and end-of-chapter question (Rapid Rounds, MCQs, Assertion-Reason, Match the Columns, Short/Long Answers, HOTS, Life Skills, Project/Research questions).
+Textbook Visual Identity: Note the chapter's color palette, decorative borders or folk-art motifs, chapter title banner style, and signature callout frames (Let Us Learn, Tune In, Did You Know, Word Galaxy, Source Study, Tickle Your Brain, Let Us Exercise). Recreate these cleanly in lightweight inline SVG and CSS so the HTML book feels unmistakably like the student's actual textbook.
+Extract Real Textbook Images: When the user uploads chapter PDFs or photos, crop the actual portraits, historical illustrations, textbook maps, and concept maps cleanly (removing clipped printed captions, gently normalizing brightness and contrast, and visually verifying the crops). Embed them as base64 data URIs at their exact corresponding places in the narrative (never dump all images together at the top or bottom).
+
+2. Open the Book with Color-Coded Parallel and Vertical Illustrated Timelines
+
+Place an interactive Big-Picture Timeline right at the very beginning of the book (immediately inside the opening chapter masthead, before Section 1) with a clean 1-tap toggle between two views:
+
+Color-Coded Parallel Timeline (Default View): Display 2 to 3 side-by-side chronological lanes comparing contemporaneous powers, dynasties, or historical threads from the broader start of the era through the chapter's end (for example, Central Empire vs. Rising Regional Kingdom vs. Wider India / Global Events). Give each lane a distinct soft tinted background, matching colored column header, and colored left accent bar harmonized with the textbook palette (with Dark mode support) so students can tell the tracks apart at a glance.
+Vertical Illustrated Event Timeline (1-Tap Toggle): Display all chapter milestones along a vertical colored spine with real cropped textbook thumbnails (48x48 rounded) and crisp thematic icons on every row.
+Tap-to-Jump Navigation: Clicking any card in either the parallel timeline or vertical timeline smoothly jumps straight to that event's section in the chapter.
+
+3. Apply the Full-Width Calm Book Layout
+
+Build a single, self-contained HTML file with inline CSS and JavaScript, following these layout and typography rules:
+
+Full-Width Reader-Friendly Layout: Let the main reading container, sticky top navigation bar, and Focus Mode overlay span full width (width: 100%, max-width: 100%) with balanced responsive side padding (px-4 sm:px-10 lg:px-14) so parallel timelines, maps, tables, and prose breathe comfortably without cramped margins.
+Default Warm Book Paper Theme: Open in warm archival book paper mode by default (#fbf7ef ivory paper background, #231f1a deep charcoal ink, #5c5449 warm sepia secondary ink, #e5dcc9 hairline rules). Include a 3-way theme switcher in the top bar for Regular (crisp white), Book (warm book paper, default), and Dark modes.
+Hidden-by-Default Contents Drawer: Tuck the chapter table of contents into a slide-over drawer triggered from the top-left button, and pin a thin reading-progress bar to the very top of the viewport.
+Editorial Book Typography: Use a warm serif font (Lora, Georgia fallback) at 1.07rem to 1.12rem with 1.85 line-height for narrative prose and model answers, paired with a friendly rounded sans-serif (Nunito, Inter fallback) for headings, era kickers, and subtle labels.
+Story vs. 1-by-1 View Toggle and Font Size Control: Default to continuous Story scroll mode with a 1-by-1 toggle for focused section-by-section reading, plus a live A- / 100% / A+ font-size control (85% to 130%).
+
+4. Write in Grade-Appropriate, Easy-to-Remember Indian Student English
+
+Match the language directly to the student's grade level (for example, crisp, lively Class 7 or Class 9 English rather than stiff college-level phrasing):
+
+Use short, natural storytelling sentences that explain human motivation and sequence: what happened, why it happened, and what changed next.
+Preserve every exact textbook exam keyword, date, and term, and explain any tricky word immediately in plain brackets right next to it (for example, autonomous (free to rule on their own), annex (take over)).
+Add catchy, easy-to-remember acronym or phrase memory tricks for major lists (such as decline factors, independent states, councils, or tax rates).
+Include a compact Quick Takeaway strip per section with a language switcher (English, Hinglish, and a regional language such as Marathi when appropriate) plus a Read-Aloud (speechSynthesis) button.
+
+5. Weave History-Native Interactive Figures and Book Images Into the Story
+
+Frame every interactive visual and cropped textbook image cleanly like an illustrated book figure with a quiet caption:
+
+Textbook Portraits, Maps, and Concept Maps in Place: Place each ruler portrait beside their section, historical maps inside the relevant kingdom or movement section, and the textbook Concept Map right before the exercises.
+Cause -> Turning Point -> Consequence Chain: Show clickable step-by-step cause-and-effect flows so students see how one crisis triggered the next.
+Voices from the Past (Primary Source Spotlight): Style textbook quotes, speeches, letters, or Source Study boxes like archival parchment excerpts, paired with a short "In Simple Words" explanation.
+Key Figures Gallery ("Who's Who") and Interactive Map-Work Explorer: Provide clean profile cards for key leaders and clickable map markers highlighting exam-relevant cities, forts, and kingdoms.
+Comparison Tables: Use clean side-by-side tables for contrasting empires, ideologies, councils, taxes, or movements.
+
+6. Format Model Exam Answers Like a Printed Reference Book
+
+Textbook questions and model answers (in-text questions, Rapid Rounds, MCQs, Assertion-Reason, Match the Columns, short/long answers, HOTS, Life Skills, and Project/Research questions) must read calmly like a printed reference book:
+
+No Distracting Input Bars or Click-Gating: Never place "Try your answer..." text boxes, "Check", "Hint", or step-reveal buttons inside the model answer section. Show the complete model answer immediately when a question tab is selected.
+Book-Page Answer Layout: Display a clean question header, bold heading, and a complete, well-structured model answer in flowing book serif prose with clearly separated thematic points.
+Page-Turn Controls: Include Previous Question and Next Question buttons at the bottom of the answer sheet alongside compact question tabs at the top.
+Pop-Out Distraction-Free Focus Mode: Make every story section pop-able on click or tap (via its heading or a Focus button) into a clean full-width reading overlay with Prev, Next, and Esc navigation.
+Separate Practice Utilities: Keep optional end-of-chapter tools (such as Date Flashcards or 1-Minute Chronology Cheat Sheet) cleanly separated at the end of the book, along with Bookmarks and a Print view.
+
+7. Verify Before Presenting
+
+Before showing the completed HTML file in Canvas:
+
+Run the web app validator script (check_web_app.py) to confirm zero errors, zero broken controls, and valid HTML/JS.
+Confirm every key date, name, place, treaty, and quote strictly matches the source chapter (never invent dates or quotes).
+Confirm the opening color-coded Parallel Timeline and Vertical Illustrated Timeline sit right at the beginning of the book, all cropped textbook images appear cleanly at their right places, the layout is full width, and there are zero distracting "Try your answer" input bars inside model answers.
+Render and visually inspect the HTML page (google:load_file with render_images: true) to verify textbook-matched look and feel, distinct lane colors, warm archival paper contrast, zero overlapping elements, and zero JavaScript console errors.
+Present the final self-contained HTML file via google:show_file (omitting presentation_mode so it renders interactively in Canvas).
+
+Gotchas
+
+Do not ignore the textbook's visual personality: Matching the chapter's border motifs, palette, callout styles, and real images makes students immediately comfortable and engaged.
+Do not crowd parallel timelines into a narrow column: Use full width with distinct soft-tinted lane backgrounds so students can scan side-by-side eras effortlessly.
+Do not leave college-level vocabulary unexplained: Always translate heavy textbook words right in brackets and pair lists with catchy memory tricks suited to the student's grade.
+Never use alert(), confirm(), or prompt(): Canvas iframes block native browser dialogs. Use in-page modals or subtle toasts, and wrap localStorage calls in try/catch.

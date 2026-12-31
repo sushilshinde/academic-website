@@ -1,0 +1,82 @@
+student-interactive-book-html
+
+Build calm, book-style interactive HTML learning portals (Medium-article-for-kids format) for school textbook chapters across Class 6 to 10 subjects (Science, Mathematics, Social Science, English, especially Indian NCERT and CBSE). Use whenever the user asks for an interactive HTML study page, book-style chapter web app, Medium-style kid-friendly learning portal, animated concept and numericals webpage, or student-friendly interactive textbook notes in HTML.
+
+Instructions
+
+Student Interactive Book HTML
+
+Create a single-file, self-contained interactive HTML learning portal that reads like a calm, beautifully typeset illustrated book (Medium-article-for-kids aesthetic) while weaving live concept animations, interactive textbook graphs, and complete chapter coverage naturally into the reading flow.
+
+When to Use
+
+The user asks to build an interactive HTML page, web portal, or digital book for a school textbook chapter (such as NCERT or CBSE Class 6 to 10 Science, Maths, Social Science, or English).
+The user wants full chapter reading depth (matching comprehensive exam notes PDFs) combined with live visual animations, worked examples, and distraction-free student-friendly UX.
+The user asks to turn a textbook PDF, chapter scan, or study notes into a student-friendly interactive HTML reading experience.
+
+Core Design Philosophy
+
+Design the page to feel like an open, illustrated book rather than a cluttered college dashboard or gamified quiz app. Every layout choice should reduce visual noise so a school student can read comfortably for 20 to 30 minutes without eye strain or distraction.
+
+Steps
+
+1. Audit Full Chapter Coverage First
+
+Read the entire source chapter (or user-provided notes) before writing any HTML. List every concept, sub-heading, textbook activity, labeled diagram, textbook graph, formula, in-text question, end-of-chapter exercise, and worked numerical so nothing is skipped or summarized away.
+
+Match the reading depth of full chapter exam notes: include clear explanatory prose, Big Idea pull-quotes, relatable everyday analogies ("Picture This"), plain-language takeaways ("In Simple Words"), lab activities, comparison tables, memory tricks, exam tips, common mistakes, case-based or assertion-reason practice, and a 1-minute quick revision sheet.
+Organize the portal header by Class/Year (for example, Class 6 to 10) and Subject (Science, Mathematics, Social Science, English) with a curriculum or chapter overview modal.
+
+2. Apply the Book and Medium-for-Kids Layout
+
+Build a single, self-contained HTML file with inline CSS and JavaScript, following these layout and typography rules:
+
+Default Warm Book Paper Theme: Open in warm ivory book paper mode by default (#fbf7ef paper background, #231f1a deep charcoal ink, #5c5449 warm sepia secondary ink, #e5dcc9 hairline rules). Include a 3-way theme switcher in the top bar for Regular (crisp white), Read (warm book paper, default), and Dark modes.
+Single Centered Reading Column: Keep the main story column centered (max-width: 820px) with generous whitespace and a thin reading-progress bar pinned to the very top of the viewport.
+Hidden-by-Default Contents Drawer: Tuck the chapter table of contents into a slide-over drawer triggered from the top-left button so the main reading page remains uncluttered.
+Editorial Book Typography: Use a warm serif font (Lora, Georgia fallback) at 1.07rem to 1.12rem with 1.85 line-height for reading prose and worked examples, paired with a friendly rounded sans-serif (Nunito, Inter fallback) for headings and subtle section labels.
+Story vs. 1-by-1 View Toggle: Default to continuous Story scroll mode, and provide a 1-by-1 toggle for students who prefer reading one lesson section at a time.
+Font Size Control: Provide a live A- / 100% / A+ font-size control (85% to 130%) in the top bar that scales reading text, headings, and equations smoothly.
+
+3. Write in Simple, Relatable Student Language
+
+Write for Indian school students (Class 6 to 10) in warm, clear, everyday English rather than stiff college-level phrasing.
+
+Anchor abstract ideas in familiar everyday Indian examples (such as hill-station echo points, cricket stadium waves, tabla or harmonium vibrations, pressure cookers, or monsoon thunder) while keeping exact NCERT and CBSE exam keywords intact.
+Include a compact Quick Takeaway strip per section with a language switcher (such as English, Hinglish, and the student's regional language like Marathi when requested) plus a Read-Aloud (speechSynthesis) button.
+
+4. Format Worked Examples and Numericals Like a Printed Book
+
+Worked numericals must read cleanly like a real textbook page, never like a coding exercise or quiz widget:
+
+No Distracting Input Bars or Click-Gating: Never place "Try your answer..." inputs, "Check", "Hint", "Next Part", or "Walk Me Through" buttons inside worked examples. Show the entire worked solution immediately when an example is selected.
+Book-Page Structure: Display a clean example header, bold serif question, italic Given: line, flowing serif Solution paragraphs without separate card boxes around each paragraph, and an understated left-bordered final answer callout at the bottom. Add Previous Example and Next Example controls so students can turn through examples like book pages.
+Natural Teacher-Style Flow (No Step Labels): Write explanations in smooth, verbose, natural teacher prose. Never use mechanical labels like "Step 1:", "Step 2:", or "Step 3:".
+Every Calculation on Its Own New Line: Never compact multiple equations, substitutions, or simplifications onto one line. Place each formula, substitution, intermediate step, and result on its own dedicated indented .calc-line block.
+Proper Math Notation (Zero Underscore Variables or Raw LaTeX): Students do not understand programming underscores like v_air or t_A, and raw $...$ LaTeX does not render in plain HTML. Always use proper HTML <sub> and <sup> tags (for example, v<sub>air</sub>, t<sub>A</sub>, 10<sup>3</sup>) and clean Unicode math symbols (×, ÷, λ, ν, ∠, ≤, ≥).
+
+5. Weave Interactive Figures and Focus Mode Naturally Into the Story
+
+Illustrated Live Figures: Embed interactive HTML5 <canvas> or SVG simulations and interactive textbook graph explorers directly inside the matching concept section, framed cleanly with a quiet italic caption and a subtle Replay Figure button.
+Pop-Out Distraction-Free Focus Mode: Make every lesson section pop-able on click or tap (via its heading or a Focus button) into a clean full-screen reading overlay with Prev, Next, and Esc navigation so the student can read one concept without surrounding distractions.
+Study Utilities: Include section bookmarking, subtle progress tracking, optional end-of-chapter flashcards or mastery quiz (kept separate from worked-example pages), and a PDF/Print modal linking any companion printable PDFs plus a clean browser print view.
+
+6. Verify Before Presenting
+
+Before showing the completed HTML file in Canvas:
+
+Run the web app validator script (check_web_app.py) to confirm zero errors, zero broken controls, and valid HTML/JS.
+Run a quick automated check confirming:
+Zero programming-style underscore variables (regex [a-zA-Z]_[a-zA-Z0-9]) in visible student text.
+Zero raw LaTeX delimiters ($...$) in visible text.
+Zero "Step 1" / "Step 2" labels in worked numericals.
+Zero distracting "Try your answer" input bars inside worked examples.
+Render and visually inspect the HTML page (google:load_file with render_images: true) to verify warm book paper contrast, clean centered column spacing, zero overlapping elements, and zero JavaScript console errors.
+Present the final self-contained HTML file via google:show_file (omitting presentation_mode so it renders interactively in Canvas).
+
+Gotchas
+
+Do not leave sections boxed like a SaaS dashboard: Heavy borders, nested cards, and loud neon buttons break the calm book-reading experience. Use hairline rules, generous whitespace, and soft ink-and-paper contrast.
+Do not hide numerical solutions behind click-to-reveal buttons: Students studying from a book want to read the complete worked derivation smoothly from start to finish.
+Do not compact math equations inline: Even short substitutions should sit on their own .calc-line new line so students can scan each line vertically during exam prep.
+Never use alert(), confirm(), or prompt(): Canvas iframes block native browser dialogs. Always use in-page modals or subtle toasts, and wrap localStorage calls in try/catch.

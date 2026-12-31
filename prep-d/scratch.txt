@@ -1,0 +1,11 @@
+Create project which will be hosted on github accoint as github io project
+
+It will html project 
+
+There are some skills which you can use in the same fplder 
+
+there are some examples of html
+
+/home/eliot/Downloads/History Book — Class 7 · Ch. 6_ India After the Mughals.htmlb
+
+Make it reader friendly website it should be responsive 

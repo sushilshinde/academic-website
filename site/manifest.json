@@ -1,0 +1,70 @@
+{
+  "site_title": "Interactive Study Books",
+  "subtitle": "Calm, reader-friendly digital textbook chapters for Class 6–10 students — built for distraction-free reading, visual exploration, and exam prep.",
+  "chapters": [
+    {
+      "id": "class-7-history-ch-06",
+      "title": "India After the Mughals",
+      "display_prefix": "History Book",
+      "board": "CBSE / School",
+      "class": 7,
+      "subject": "History",
+      "chapter_number": 6,
+      "path": "chapters/class-7/history/ch-06-india-after-the-mughals/index.html",
+      "read_time_min": 17,
+      "summary": "Explore the decline of the Mughal Empire, rising regional kingdoms, the Maratha Confederacy, and the path to modern India with parallel timelines and real textbook maps.",
+      "features": [
+        "Parallel & Vertical Timelines",
+        "Maps & Portraits",
+        "Model Answers",
+        "Read-Aloud (EN/HI/MR)"
+      ],
+      "tags": [
+        "history",
+        "mughals",
+        "marathas",
+        "sikhs",
+        "awadh",
+        "bengal",
+        "hyderabad",
+        "timelines",
+        "class 7"
+      ],
+      "accent": "#8b3a2b",
+      "accent_dark": "#e08d79",
+      "accent_soft": "rgba(139, 58, 43, 0.10)"
+    },
+    {
+      "id": "class-9-science-ch-10",
+      "title": "Sound Waves",
+      "display_prefix": "NCERT Explore",
+      "board": "NCERT / CBSE",
+      "class": 9,
+      "subject": "Science",
+      "chapter_number": 10,
+      "path": "chapters/class-9/science/ch-10-sound-waves/index.html",
+      "read_time_min": 26,
+      "summary": "Understand vibrations, longitudinal waves, echo, pitch, loudness, and the human ear through live canvas simulations, interactive graphs, and 20 worked book-style numericals.",
+      "features": [
+        "Live Canvas Labs",
+        "Textbook Graphs",
+        "20 Worked Numericals",
+        "Read-Aloud (EN/HI/MR)"
+      ],
+      "tags": [
+        "science",
+        "physics",
+        "sound",
+        "waves",
+        "echo",
+        "frequency",
+        "ncert",
+        "numericals",
+        "class 9"
+      ],
+      "accent": "#5b2d90",
+      "accent_dark": "#a78bfa",
+      "accent_soft": "rgba(91, 45, 144, 0.10)"
+    }
+  ]
+}
